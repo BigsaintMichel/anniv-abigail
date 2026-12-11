@@ -168,7 +168,7 @@ var SONG={title:'LUMIÈRE DU JOUR ❤️',artist:'Taylor Swift · Daylight x Red
 
 var ST=[
  {id:'hero',x:0,z:-2,title:'Joyeux Anniversaire BFF !',sub:'Abigail · 23 ans',img:'img/dress.jpg',prompt:'🎂 Ouvrir ton message'},
- {id:'souv',x:16,z:-26,title:'Nos plus beaux souvenirs',img:'img/snow.jpg',prompt:'📸 Revoir nos souvenirs'},
+ {id:'souv',x:16,z:-26,title:'Nos plus beaux souvenirs',img:'media/souv4.jpg',prompt:'📸 Revoir nos souvenirs'},
  {id:'amie',x:-16,z:-50,title:'Ma meilleure amie',vid:'vid/bw',prompt:'💞 Ma meilleure amie'},
  {id:'lettre',x:16,z:-74,title:'Une lettre pour toi',img:'img/night.jpg',prompt:'💌 Lire ma lettre'},
  {id:'photo',x:-16,z:-98,title:'Dans mon appareil photo',vid:'vid/mirror',prompt:'📱 Ouvrir l\'appareil photo'},
@@ -182,7 +182,7 @@ var visitedCount=0;
 function pol(src,r,cap,vid){return '<div class="pol" style="--r:'+r+'deg" data-lb="'+src+'" data-t="'+(vid?'v':'i')+'">'+(vid?'<video src="'+src+'.mp4" poster="'+src+'.jpg" muted loop playsinline autoplay></video>':'<img src="'+src+'" alt="">')+(cap?'<span>'+cap+'</span>':'')+'</div>'}
 var B={
 hero:function(){return '<h2 class="script" style="color:#fff;font-size:46px">Joyeux Anniversaire BFF !</h2><div class="sub">Pour <b>Abigail Duffi</b>, avec tout mon amour,<br><i>Iris</i></div><div class="arch"><img src="img/dress.jpg" alt=""></div><div class="txtcard"><div class="dots">♥ ♥ ♥</div><h3>JOYEUX ANNIVERSAIRE, BFF !</h3>'+MERCI+'</div>'},
-souv:function(){return '<h2 class="script">Nos plus beaux souvenirs</h2><div class="pgrid">'+pol('img/snow.jpg',-3,'❄️')+pol('img/sweater.jpg',2.5,'✨')+pol('img/smile.jpg',2,'😄')+pol('img/tree.jpg',-2.5,'🌿')+pol('img/heart.jpg',-1.5,'💛')+pol('img/bff.jpg',3,'BFF 💖')+'</div><p class="cap">TOUCHE UNE PHOTO POUR L\'AGRANDIR</p>'},
+souv:function(){return '<h2 class="script">Nos plus beaux souvenirs</h2><div class="pgrid">'+pol('media/souv1',-3,'💖',1)+pol('media/souv2',2.5,'✨',1)+pol('media/souv3',2,'😄',1)+pol('media/souv4.jpg',-2.5,'BFF 💛')+'</div><p class="cap">TOUCHE UNE VIDÉO OU UNE PHOTO POUR L\'AGRANDIR</p>'},
 amie:function(){var f=function(n){return '<div data-lb="vid/'+n+'" data-t="v"><video src="vid/'+n+'.mp4" poster="vid/'+n+'.jpg" muted loop playsinline autoplay></video></div>'};return '<h2 class="script">Ma meilleure amie</h2><div class="film"><div class="reel">'+f('bw')+f('kiss')+f('pose')+f('curly')+'</div></div><p class="cap">JE T\'AIME TELLEMENT !</p>'},
 lettre:function(){return '<h2 class="script">Une lettre pour toi</h2><div class="paper"><div class="pl"><img src="img/smile.jpg" alt=""></div><svg class="stick" viewBox="0 0 80 70" fill="none" stroke="#2a1d22" stroke-width="2.4" stroke-linecap="round"><circle cx="22" cy="22" r="6"/><circle cx="58" cy="22" r="6"/><path d="M22 28v18M22 46l-7 18M22 46l7 18M58 28v18M58 46l-7 18M58 46l7 18M22 34l18 4M58 34L40 38"/><path d="M40 12c-3-4-9 0-5 5l5 5 5-5c4-5-2-9-5-5z" stroke="#c0204e" fill="#ffd0da"/></svg>'+LETTER.map(function(p){return '<p>'+p+'</p>'}).join('')+'</div>'},
 photo:function(){function it(s,v){return '<div data-lb="'+s+'" data-t="'+(v?'v':'i')+'">'+(v?'<video src="'+s+'.mp4" poster="'+s+'.jpg" muted loop playsinline autoplay></video><span class="pb">▶</span>':'<img src="'+s+'" alt="">')+'</div>'}return '<h2 class="script">Dans mon appareil photo</h2><div class="cam"><div class="ph"><div class="g">'+it('img/sweater.jpg')+it('vid/mirror',1)+it('img/heart.jpg')+it('vid/curly',1)+it('img/polo.jpg')+it('vid/bw',1)+it('img/night.jpg')+it('vid/pose',1)+'</div></div></div><p class="cap">TOUCHE UNE PHOTO OU UNE VIDÉO POUR L\'AGRANDIR</p>'},
@@ -219,8 +219,8 @@ function closeModal(){modal.classList.remove('on');mc.innerHTML='';if(song&&!son
 $('#x').onclick=closeModal;
 modal.addEventListener('click',function(e){if(e.target===modal)closeModal()});
 var lb=$('#lb');
-modal.addEventListener('click',function(e){var t=e.target.closest('[data-lb]');if(!t)return;var src=t.getAttribute('data-lb');lb.innerHTML=t.getAttribute('data-t')==='v'?'<video src="'+U(src+'.mp4')+'" controls autoplay loop playsinline muted></video>':'<img src="'+src+'" alt="">';lb.classList.add('on')});
-lb.addEventListener('click',function(){lb.classList.remove('on');lb.innerHTML=''});
+modal.addEventListener('click',function(e){var t=e.target.closest('[data-lb]');if(!t)return;var src=t.getAttribute('data-lb');lb.innerHTML=t.getAttribute('data-t')==='v'?'<video src="'+U(src+'.mp4')+'" controls autoplay loop playsinline></video>':'<img src="'+src+'" alt="">';lb.classList.add('on')});
+lb.addEventListener('click',function(e){if(e.target.tagName==='VIDEO')return;lb.classList.remove('on');lb.innerHTML=''});
 addEventListener('keydown',function(e){if(e.key==='Escape'){if(lb.classList.contains('on')){lb.click()}else if(openIdx>=0)closeModal()}});
 function updProg(){var h='';for(var i=0;i<ST.length;i++)h+=ST[i].visited?'♥':'♡';$('#hearts').textContent=h}
 updProg();
