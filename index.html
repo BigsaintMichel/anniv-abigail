@@ -99,6 +99,8 @@ body.touch #help{display:none}
 .song b{display:block;font-size:20px;letter-spacing:.04em;margin:6px 0 4px}
 .song span{font:400 14px Inter,sans-serif;color:#cbb}
 .song .btn{margin-top:14px;padding:10px 20px;font-size:14px}
+.song .yt{margin-top:14px;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.song .yt iframe{width:100%;height:100%;border:0;display:block}
 .finale{text-align:center}
 .finale .big{font-size:50px;line-height:1.02;color:var(--wine)}
 .finale p{font-size:15.5px;line-height:1.5;margin:14px 8px}
@@ -162,7 +164,7 @@ var LETTER=[
 "Franchement merci d'être toi, d'être ma meilleure amie et ma PROVERBE 31 💍. Merci d'être cette femme résistante et un modèle pour tes proches 🫶💘🫂<br>Love u ma petite 💗💗💗",
 "<span class='sig'>ANNIVERSAIRE JOYEUX encore<br>ABIGAIL DUFFI ❤️💍🫂🎂✨</span>"
 ];
-var SONG={title:'LUMIÈRE DU JOUR ❤️',artist:'Taylor Swift · Daylight x Red (remix)',src:'audio/lumiere-du-jour.mp3'};
+var SONG={title:'LUMIÈRE DU JOUR ❤️',artist:'Taylor Swift · Daylight x Red (remix)',src:'audio/lumiere-du-jour.mp3',yt:'Gso3Nh1tRX4'};
 
 var ST=[
  {id:'hero',x:0,z:-2,title:'Joyeux Anniversaire BFF !',sub:'Abigail · 23 ans',img:'img/dress.jpg',prompt:'🎂 Ouvrir ton message'},
@@ -210,7 +212,7 @@ function openStation(i){
   mc.innerHTML=RW(B[s.id]());
   modal.scrollTop=0;modal.classList.add('on');
   if(!s.visited){s.visited=true;visitedCount++;updProg();chime([523,659,784,1046]);burst(innerWidth/2,innerHeight*.6,120)}else chime([660,990]);
-  if(s.id==='song'){var vin=$('#vin'),w=$('#plw');if(songOK){song=song||new Audio(SONG.src);song.loop=true;w.innerHTML='<button class="btn" id="sp">▶ Écouter</button>';$('#sp').onclick=function(){if(song.paused){song.play().catch(function(){});this.textContent='❚❚ Pause';vin.classList.add('play')}else{song.pause();this.textContent='▶ Écouter';vin.classList.remove('play')}}}else{vin.classList.add('play')}}
+  if(s.id==='song'){var vin=$('#vin'),w=$('#plw');if(songOK){song=song||new Audio(SONG.src);song.loop=true;w.innerHTML='<button class="btn" id="sp">❚❚ Pause</button>';$('#sp').onclick=function(){if(song.paused){song.play().catch(function(){});this.textContent='❚❚ Pause';vin.classList.add('play')}else{song.pause();this.textContent='▶ Écouter';vin.classList.remove('play')}};song.play().then(function(){vin.classList.add('play')}).catch(function(){$('#sp').textContent='▶ Écouter'})}else if(SONG.yt){w.innerHTML='<div class="yt"><iframe src="https://www.youtube.com/embed/'+SONG.yt+'?autoplay=1&loop=1&playlist='+SONG.yt+'&rel=0&playsinline=1" title="'+SONG.title+'" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';vin.classList.add('play')}else{vin.classList.add('play')}}
   if(s.id==='final'){$('#blow').onclick=function(){candles=false;chime([880,1175,1568,2093]);burst(innerWidth/2,innerHeight*.5,220,17);setTimeout(function(){rain(140)},300);this.disabled=true;this.textContent='✨ Vœu exaucé ✨'};$('#again').onclick=function(){closeModal();teleportStart()};}
 }
 function closeModal(){modal.classList.remove('on');mc.innerHTML='';if(song&&!song.paused)song.pause();openIdx=-1;paused=false;lb.classList.remove('on');lb.innerHTML=''}
